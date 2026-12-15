@@ -5,11 +5,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="light dark" />
-  <meta name="theme-color" id="themeColorMeta" content="#f5f2eb" />
+  <meta name="theme-color" id="themeColorMeta" content="#faf9f6" />
   <title>Gatharĩki Ngigĩ (Simon Gathariki) — Backend Engineer & Technical Lead</title>
   <meta name="description"
         content="Gatharĩki Ngigĩ (Simon Gathariki) — Software Engineer and Technical Lead with 5+ years building scalable backend systems, distributed pipelines, and payment infrastructure. Based in Nairobi, Kenya." />
-  <meta name="author" content="Gathariki Ngigi Simon Gathariki Ngigi Simon Simon Ngigi Gathariki" />
+  <meta name="author" content="Gatharĩki Ngigĩ (Simon Gathariki)" />
   <meta name="keywords"
         content="Gathariki Ngigi, Ngigi Gathariki, Simon Gathariki, Gathariki Simon, Simon Ngigi, Ngigi Simon, Simon Gathariki Ngigi, Gathariki Ngigi Simon, Ngigi Simon Gathariki, backend engineer Nairobi, technical lead Kenya, distributed systems engineer, platform engineer Kenya, Java engineer Nairobi, Spring Boot developer, Kafka engineer Africa" />
   <meta property="og:title" content="Gatharĩki Ngigĩ (Simon Gathariki) — Backend Engineer & Technical Lead" />
@@ -33,11 +33,16 @@
   <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
   <link rel="manifest" href="site.webmanifest" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-          href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=IBM+Plex+Mono:wght@400;500&family=Outfit:wght@300;400;500;600&family=Caveat:wght@500;600;700&display=swap"
-          rel="stylesheet" />
+  <link rel="preload" href="assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin />
+  <script>
+    try {
+      const theme = localStorage.getItem('theme');
+      if (theme === 'dark' || (!theme && matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.dataset.theme = 'dark';
+      }
+    } catch {}
+  </script>
   <link rel="stylesheet" href="styles.css" />
   <script type="application/ld+json">
   {
@@ -50,14 +55,14 @@
     "jobTitle": "Backend Engineer & Technical Lead",
     "worksFor": {
       "@type": "Organization",
-      "name": "Scytale Systems"
+      "name": "Scytale Systems",
+      "url": "https://scytalesystems.tech"
     },
     "address": {
       "@type": "PostalAddress",
       "addressLocality": "Nairobi",
       "addressCountry": "KE"
     },
-    "email": "mailto:sgatharikih@gmail.com",
     "sameAs": [
       "https://linkedin.com/in/gatharikih",
       "https://github.com/Gatharikih",
@@ -68,877 +73,298 @@
 </head>
 
 <body>
-<a href="#home" class="skip-link">Skip to content</a>
-<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
-
-<!-- NAV -->
-<nav>
-    <span class="nav-logo">
-      <span class="nav-mark">
-        <svg viewBox="0 0 44 44" aria-hidden="true">
-          <path class="sketch"
-                d="M22.5 4.8c8.3-0.7 16.9 2.8 18.3 10.4 1.5 8.1-4.7 16.9-9.6 19.9-5.5 3.4-14.3 3.6-19.2-0.2C7.1 31.2 3 24.3 3.9 16.7 4.8 9.4 13.6 5.4 22.5 4.8Z" />
-        </svg>
-        <span class="nav-mark-text">SG</span>
-      </span>
-      Portfolio
-    </span>
-  <div class="nav-right">
-    <ul class="nav-links">
-      <li><a href="#about">About</a></li>
-      <li><a href="#experience">Experience</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-    <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
-      <span class="toggle-icon">☀︎</span>
-      <span class="toggle-label">LIGHT</span>
-    </button>
-    <button class="hamburger" id="hamburger" aria-label="Open menu">
-      <span></span><span></span><span></span>
-    </button>
-  </div>
-</nav>
-
-<!-- MOBILE MENU -->
-<div class="mobile-menu" id="mobileMenu">
-  <a href="#about" class="mobile-nav-link">About</a>
-  <a href="#experience" class="mobile-nav-link">Experience</a>
-  <a href="#skills" class="mobile-nav-link">Skills</a>
-  <a href="#projects" class="mobile-nav-link">Projects</a>
-  <a href="#contact" class="mobile-nav-link">Contact</a>
-</div>
-
-<!-- BACK TO TOP -->
-<button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
-
-<!-- COMMAND PALETTE -->
-<div class="cmdk-overlay" id="cmdkOverlay" aria-hidden="true">
-  <div class="cmdk" role="dialog" aria-modal="true" aria-label="Command palette">
-    <div class="cmdk-head">
-      <span class="cmdk-key">⌘K</span>
-      <input class="cmdk-input" id="cmdkInput" type="text" placeholder="Jump to a section or action..." autocomplete="off" />
-      <span class="cmdk-key">Esc</span>
-    </div>
-    <div class="cmdk-hint">Try: projects, contact, cv, theme</div>
-    <div class="cmdk-list" id="cmdkList" role="listbox"></div>
-  </div>
-</div>
-
-<!-- HERO -->
-<section class="hero" id="home" tabindex="-1">
-  <svg class="hero-skyline" viewBox="0 0 1400 130" preserveAspectRatio="none" aria-hidden="true">
-    <path
-            d="M0,130 L0,82 L46,82 L46,58 L92,58 L92,96 L132,96 L132,34 L146,34 L146,17 L163,17 L163,35 L179,35 L179,100 L217,100 L217,68 L252,68 L252,106 L292,106 L292,46 L302,46 L302,22 L314,22 L314,47 L324,47 L324,102 L362,102 L362,73 L402,73 L402,111 L442,111 L442,50 L472,50 L472,88 L507,88 L507,28 L542,28 L542,100 L582,100 L582,61 L617,61 L617,105 L662,105 L662,39 L670,39 L670,14 L684,14 L684,41 L694,41 L694,109 L732,109 L732,76 L767,76 L767,113 L802,113 L802,53 L832,53 L832,94 L867,94 L867,33 L902,33 L902,102 L942,102 L942,64 L977,64 L977,108 L1017,108 L1017,47 L1047,47 L1047,86 L1082,86 L1082,22 L1090,22 L1090,9 L1102,9 L1102,24 L1112,24 L1112,97 L1152,97 L1152,66 L1192,66 L1192,106 L1232,106 L1232,49 L1262,49 L1262,90 L1297,90 L1297,31 L1332,31 L1332,101 L1372,101 L1372,73 L1400,73 L1400,130 Z" />
-    <ellipse cx="154.5" cy="14" rx="17" ry="5.5" />
+  <a href="#home" class="skip-link">Skip to content</a>
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="arrow-up-right" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="arrow-down" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+    <symbol id="github" viewBox="0 0 24 24">
+      <path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.79-.25.79-.56v-2.18c-3.23.7-3.91-1.37-3.91-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.06-.72.08-.7.08-.7 1.17.08 1.78 1.2 1.78 1.2 1.04 1.78 2.72 1.27 3.38.97.1-.75.4-1.27.73-1.56-2.58-.3-5.29-1.3-5.29-5.75 0-1.27.45-2.3 1.2-3.12-.12-.29-.52-1.48.11-3.08 0 0 .98-.31 3.2 1.2a11.1 11.1 0 0 1 5.82 0c2.22-1.51 3.2-1.2 3.2-1.2.63 1.6.23 2.79.11 3.08.75.82 1.2 1.85 1.2 3.12 0 4.46-2.72 5.45-5.31 5.74.42.36.79 1.07.79 2.16v3.19c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/>
+    </symbol>
+    <symbol id="linkedin" viewBox="0 0 24 24">
+      <path fill="currentColor" fill-rule="evenodd" stroke="none" d="M3 1.5h18A1.5 1.5 0 0 1 22.5 3v18a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 21V3A1.5 1.5 0 0 1 3 1.5ZM4.6 9.3h3.1v10.1H4.6zm1.55-5a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 1 0 0-3.6Zm3.6 5h3v1.4h.05a3.3 3.3 0 0 1 3-1.65c3.2 0 3.8 2.1 3.8 4.8v5.55h-3.15v-4.9c0-1.2 0-2.7-1.65-2.7-1.64 0-1.9 1.28-1.9 2.63v4.97H9.75Z"/>
+    </symbol>
   </svg>
-  <img src="assets/illus-orbit.svg" alt="" class="spot-illus spot-hero-orbit float-slow" width="220" height="220" decoding="async" aria-hidden="true" />
-  <img src="assets/illus-nodes.svg" alt="" class="spot-illus spot-hero-nodes float" width="220" height="160" decoding="async" aria-hidden="true" />
-  <img src="assets/illus-nairobi.svg" alt="" class="spot-illus spot-hero-nairobi float-slow" width="260" height="140" decoding="async" aria-hidden="true" />
-  <div class="hero-left">
-    <div class="now-strip" aria-label="Current focus">
-      <span class="now-label">Now</span>
-      <span>Architecting AML systems · Reading <em>DDIA</em></span>
-    </div>
-    <div class="live-status">
-      <span class="status-dot"></span>
-      <span id="nairobiClock">Nairobi, Kenya · EAT</span>
-      <span style="opacity:0.35;">|</span>
-      <span>Open for Tech Lead &amp; Senior Backend Roles</span>
-    </div>
-    <p class="hero-tag">Backend Engineer &amp; Technical Lead</p>
-    <h1 class="hero-name">
-      <a href="https://www.linkedin.com/in/gatharikih/" target="_blank" rel="noopener"
-         style="text-decoration:none; color:inherit;">Gatharĩki</a><br />
-      <span class="name-underline-wrap">
-          <em>Ngigĩ</em>
-          <svg class="name-underline" viewBox="0 0 220 24" preserveAspectRatio="none" aria-hidden="true">
-            <path
-                    d="M3 15c24-7 50-10 76-9 29 1 53 8 80 5 21-2 38-9 58-6" />
-          </svg>
-        </span>
-    </h1>
-    <p class="hero-desc">
-      I engineer backend architectures that stay resilient when traffic spikes. From handling <strong>4,333 transactions per minute</strong> to building financial AML platforms and cross-border payment rails across East Africa and Asia, I care about performance, robust systems, and clear technical leadership.
-    </p>
-    <p class="hand-note" style="font-size:1.35rem; transform:rotate(-1.5deg); margin:-1.75rem 0 2.25rem 0.15rem; color:var(--pencil2);">
-      ✎ "If it can fail in production at 2 AM, design it to self-heal."
-    </p>
-    <div class="hero-cta">
-      <a href="#experience" class="btn btn-primary">View Experience</a>
-      <a href="mailto:sgatharikih@gmail.com" class="btn btn-outline">Get in Touch</a>
-    </div>
 
-    <div class="pipeline-card" aria-label="Throughput pipeline visualization">
-      <div class="pipeline-head">
-        <span class="pipeline-title">Event flow · payments rail</span>
-        <span class="pipeline-metric">peak 4,333 TPM · &lt;50s TAT</span>
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="monogram" href="#home" aria-label="Gatharĩki Ngigĩ, home">SG<span>.</span></a>
+      <nav id="navigation" aria-label="Main">
+        <a href="#about">About</a>
+        <a href="#projects">Work</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Expertise</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="tools">
+        <button id="themeToggle" class="icon-button" aria-label="Toggle dark mode">
+          <svg class="moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.8 14.1A9.1 9.1 0 0 1 9.9 3.2 9 9 0 1 0 20.8 14.1Z"/></svg>
+          <svg class="sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+        </button>
+        <button class="icon-button" id="hamburger" aria-label="Menu" aria-controls="navigation" aria-expanded="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8h20M2 16h20"/></svg>
+        </button>
       </div>
-      <svg class="pipeline-viz" viewBox="0 0 360 54" role="img" aria-label="Animated pipeline from ingest to settlement">
-        <line class="pipe-line" x1="28" y1="22" x2="332" y2="22" />
-        <g class="flow-dot"><circle class="pipe-dot" cx="34" cy="22" r="3.2" /></g>
-        <g class="flow-dot d2"><circle class="pipe-dot alt" cx="34" cy="22" r="2.6" /></g>
-        <g class="flow-dot d3"><circle class="pipe-dot" cx="34" cy="22" r="2.8" /></g>
+    </div>
+  </header>
 
-        <circle class="pipe-node" cx="28" cy="22" r="7" />
-        <circle class="pipe-node" cx="129" cy="22" r="7" />
-        <circle class="pipe-node core" cx="231" cy="22" r="8" />
-        <circle class="pipe-node" cx="332" cy="22" r="7" />
+  <main class="wrap">
+    <section id="home" class="hero" tabindex="-1" aria-labelledby="name">
+      <div>
+        <p class="availability">Open to opportunities</p>
+        <h1 id="name">Gatharĩki <em>Ngigĩ</em></h1>
+        <p class="role">Backend Engineer &amp; Technical Lead</p>
+        <p class="intro">I build payment infrastructure and distributed systems that move money across East Africa and Asia.</p>
+        <div class="actions">
+          <a href="#projects" class="btn btn-primary">View my work <svg aria-hidden="true"><use href="#arrow-down"/></svg></a>
+          <a href="#contact" class="btn">Get in touch <svg aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
+        </div>
+      </div>
+      <figure>
+        <img src="assets/nairobi.webp" width="1536" height="1024" alt="Ink sketch of Nairobi’s skyline behind an acacia tree at sunset" fetchpriority="high" />
+        <figcaption>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12s-8-7-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></svg>
+          Nairobi, Kenya <span id="nairobiClock">EAT</span>
+        </figcaption>
+      </figure>
+    </section>
 
-        <text class="pipe-label" x="28" y="42" text-anchor="middle">Ingest</text>
-        <text class="pipe-label" x="129" y="42" text-anchor="middle">Queue</text>
-        <text class="pipe-label" x="231" y="42" text-anchor="middle">Process</text>
-        <text class="pipe-label" x="332" y="42" text-anchor="middle">Settle</text>
-      </svg>
-    </div>
-  </div>
-  <div class="hero-right">
-    <div class="stat-card">
-      <span class="stat-num" data-count="5" data-suffix="+">5+</span>
-      <span class="stat-label">Years building &amp; operating<br />production backend systems</span>
-    </div>
-    <div class="stat-card">
-      <span class="stat-num" data-count="4" data-suffix="×">4×</span>
-      <span class="stat-label">Transaction throughput increase<br />(&lt;1K → 4,333 TPM)</span>
-    </div>
-    <div class="stat-card">
-      <span class="stat-num" data-count="96" data-suffix="%">96%</span>
-      <span class="stat-label">Latency reduction<br />(30 min → &lt;50 sec TAT)</span>
-    </div>
-    <div class="stat-card">
-      <span class="stat-num" data-count="6" data-suffix="+">6+</span>
-      <span class="stat-label">Cross-border payment corridors<br />designed &amp; integrated</span>
-    </div>
-  </div>
-</section>
+    <section class="chapter" id="about">
+      <div>
+        <h2>About me</h2>
+        <div class="social">
+          <a href="https://github.com/Gatharikih" target="_blank" rel="noopener">
+            <svg aria-hidden="true"><use href="#github"/></svg>GitHub
+          </a>
+          <a href="https://linkedin.com/in/gatharikih" target="_blank" rel="noopener">
+            <svg aria-hidden="true"><use href="#linkedin"/></svg>LinkedIn
+          </a>
+        </div>
+      </div>
+      <div class="bio">
+        <p>At <a href="https://scytalesystems.tech" target="_blank" rel="noopener">Scytale Systems</a>, I lead engineering on our anti-money laundering platform. Our team also builds Tideway for remittances and payment processing.</p>
+        <p>I’ve spent over five years building and running backend systems. If something can fail at 2 a.m., I want it to recover on its own.</p>
+      </div>
+    </section>
 
-<!-- ABOUT -->
-<section id="about">
-  <div>
-    <p class="section-label">01 — About</p>
-    <h2 class="section-title reveal">Engineering systems<br />that hold under pressure</h2>
-    <div class="about-body reveal">
-      <p>I'm a Software Engineer and Technical Lead with over five years of experience designing backend systems, distributed architectures, and payment pipelines that run reliably in production.</p>
-      <p>My work spans <strong>payment infrastructure, AML compliance platforms, observability systems, and high-concurrency API gateways</strong> — always with a focus on measurable performance, maintainability, and cross-functional clarity.</p>
-      <p>I believe great engineering is as much about clear communication and team alignment as it is about thread locks and database indexes. Outside of production code, I'm a hands-on builder passionate about hardware, sketching, and systems craft.</p>
-    </div>
-  </div>
-  <div class="about-meta reveal">
-    <div class="meta-item">
-      <svg class="meta-icon" viewBox="0 0 28 28" aria-hidden="true">
-        <path class="wash wash-a" d="M14 2.7c6.3 0 11.3 4.6 11.1 10.7-.2 6-5.2 10.9-11.5 10.7C7.5 23.9 2.8 18.9 3 12.9 3.2 6.9 8 2.7 14 2.7Z" />
-        <path class="sketch" d="M4.5 6.3c0-1.2 1-2 2.2-1.9h14.6c1.2 0 2.2.9 2.1 2.1l-.2 15c-.1 1.1-1 1.9-2.1 1.9H6.8c-1.2 0-2.2-.9-2.2-2.1Z" />
-        <path class="sketch" d="M8.5 12.2 12 15l-3.7 3" />
-        <path class="sketch" d="M14 18.3h5.6" />
-      </svg>
-      <div>
-        <p class="meta-key">Current Role</p>
-        <p class="meta-val">Technical Lead — Scytale Systems</p>
-      </div>
-    </div>
-    <div class="meta-item">
-      <svg class="meta-icon" viewBox="0 0 28 28" aria-hidden="true">
-        <path class="wash wash-b" d="M14 2.7c6.3 0 11.3 4.6 11.1 10.7-.2 6-5.2 10.9-11.5 10.7C7.5 23.9 2.8 18.9 3 12.9 3.2 6.9 8 2.7 14 2.7Z" />
-        <path class="sketch" d="M14 3.8 24.6 9 14 14.2 3.4 9Z" />
-        <path class="sketch" d="M7.5 12.3 3.4 14.3 14 19.5l10.6-5.2-4.1-2" />
-        <path class="sketch" d="M7.5 17.6 3.4 19.6 14 24.8l10.6-5.2-4.1-2" />
-      </svg>
-      <div>
-        <p class="meta-key">Specialisation</p>
-        <p class="meta-val">Backend Systems · Distributed Architecture · Platform Engineering</p>
-      </div>
-    </div>
-    <div class="meta-item">
-      <svg class="meta-icon" viewBox="0 0 28 28" aria-hidden="true">
-        <path class="wash wash-a" d="M14 2.7c6.3 0 11.3 4.6 11.1 10.7-.2 6-5.2 10.9-11.5 10.7C7.5 23.9 2.8 18.9 3 12.9 3.2 6.9 8 2.7 14 2.7Z" />
-        <path class="sketch" d="M11.4 6.2 3.6 14l7.8 7.8" />
-        <path class="sketch" d="M16.6 6.2 24.4 14l-7.8 7.8" />
-      </svg>
-      <div>
-        <p class="meta-key">Core Stack</p>
-        <p class="meta-val">Java · Spring Boot · Node.js · Kafka · PostgreSQL · AWS/GCP</p>
-      </div>
-    </div>
-    <div class="meta-item">
-      <svg class="meta-icon" viewBox="0 0 28 28" aria-hidden="true">
-        <path class="wash wash-b" d="M14 2.7c6.3 0 11.3 4.6 11.1 10.7-.2 6-5.2 10.9-11.5 10.7C7.5 23.9 2.8 18.9 3 12.9 3.2 6.9 8 2.7 14 2.7Z" />
-        <path class="sketch" d="M14 4.6 25.4 9.8 14 15 2.6 9.8Z" />
-        <path class="sketch" d="M8 12.3v6.1c0 1.9 2.7 3.3 6 3.3s6-1.4 6-3.3v-6.1" />
-        <path class="sketch" d="M25.4 9.8v7" />
-      </svg>
-      <div>
-        <p class="meta-key">Education</p>
-        <p class="meta-val">BSc Information Technology — Kirinyaga University</p>
-      </div>
-    </div>
-    <div class="meta-item">
-      <svg class="meta-icon" viewBox="0 0 28 28" aria-hidden="true">
-        <path class="wash wash-a" d="M14 2.7c6.3 0 11.3 4.6 11.1 10.7-.2 6-5.2 10.9-11.5 10.7C7.5 23.9 2.8 18.9 3 12.9 3.2 6.9 8 2.7 14 2.7Z" />
-        <path class="sketch" d="M14 4.3a6.6 6.6 0 1 1-.15 0Z" />
-        <path class="sketch" d="M10.3 15.6 8.4 23.7l4-2.1 2 3 2-3 4 2.1-1.9-8.2" />
-      </svg>
-      <div>
-        <p class="meta-key">Certifications</p>
-        <div class="meta-val credly-badges">
-          <div data-iframe-width="150" data-iframe-height="270"
-               data-share-badge-id="65d03828-3fdf-4f2c-a90f-0c97b6c4a1ca"
-               data-share-badge-host="https://www.credly.com">
-            <a href="https://www.credly.com/badges/65d03828-3fdf-4f2c-a90f-0c97b6c4a1ca/public_url" target="_blank" rel="noopener" class="tag" style="text-decoration:none; display:inline-block;">View Credly Badge 1 ↗</a>
+    <section class="chapter" id="projects">
+      <h2>Selected work</h2>
+      <div class="work">
+        <details>
+          <summary>
+            <svg class="work-icon" viewBox="0 0 32 32" aria-hidden="true">
+              <path d="m3 10 13-7 13 7-13 7ZM3 16l13 7 13-7"/><path class="accent" d="m3 22 13 7 13-7"/>
+            </svg>
+            <span><strong>API gateway migration</strong>
+              Cut worst-case payment processing time from 30 minutes to under 50 seconds during peak traffic.
+            </span>
+            <svg class="expand" aria-hidden="true"><use href="#plus"/></svg>
+          </summary>
+          <div class="case">
+            <p>During holiday traffic spikes, transactions backed up at SwitchLink Africa’s API gateway. I led the move from Javalin to Spring Boot. The new gateway handled <b>4,333 transactions per minute</b>, up from fewer than 1,000.</p>
+            <a href="https://www.upesi.co.ke/" target="_blank" rel="noopener">Upesi <svg aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
           </div>
-          <div data-iframe-width="150" data-iframe-height="270"
-               data-share-badge-id="e8c7615d-430d-4dee-a5b1-f053073d6a78"
-               data-share-badge-host="https://www.credly.com">
-            <a href="https://www.credly.com/badges/e8c7615d-430d-4dee-a5b1-f053073d6a78/public_url" target="_blank" rel="noopener" class="tag" style="text-decoration:none; display:inline-block;">View Credly Badge 2 ↗</a>
+        </details>
+        <details>
+          <summary>
+            <svg class="work-icon" viewBox="0 0 32 32" aria-hidden="true">
+              <path d="m16 2 11 5v8q0 9-11 15Q5 24 5 15V7Z"/><path class="accent" d="m11 15 4 4 7-8"/>
+            </svg>
+            <span><strong>AML compliance platform</strong>
+              Connected customer screening, transaction monitoring and regulatory reporting in one place.
+            </span>
+            <svg class="expand" aria-hidden="true"><use href="#plus"/></svg>
+          </summary>
+          <div class="case">
+            <p>At Scytale Systems, I designed the rules engine that scores transaction risk and sends alerts to investigators. I built the batch and real-time data pipelines and led development of the interface investigators use to review cases.</p>
+            <p>Java, Spring Boot, Kafka and PostgreSQL.</p>
+            <a href="https://scytalesystems.tech/aml-platform" target="_blank" rel="noopener">Scytale AML platform <svg aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
           </div>
-          <div data-iframe-width="150" data-iframe-height="270"
-               data-share-badge-id="c555858f-090e-4c86-8ebc-a5955332cd30"
-               data-share-badge-host="https://www.credly.com">
-            <a href="https://www.credly.com/badges/c555858f-090e-4c86-8ebc-a5955332cd30/public_url" target="_blank" rel="noopener" class="tag" style="text-decoration:none; display:inline-block;">View Credly Badge 3 ↗</a>
+        </details>
+        <details>
+          <summary>
+            <svg class="work-icon" viewBox="0 0 32 32" aria-hidden="true">
+              <circle cx="16" cy="16" r="13"/><ellipse cx="16" cy="16" rx="6" ry="13"/><path class="accent" d="M3 16h26m-4-4 4 4-4 4"/>
+            </svg>
+            <span><strong>Cross-border payments</strong>
+              I built six payment corridors at SwitchLink Africa. My team at Scytale Systems now builds Tideway.
+            </span>
+            <svg class="expand" aria-hidden="true"><use href="#plus"/></svg>
+          </summary>
+          <div class="case">
+            <p>Tideway handles remittances and payments by card, bank transfer and mobile money. Operations teams can trace a transfer from the exchange rate quote to settlement and see where it stalled.</p>
+            <a href="https://scytalesystems.tech/payments-platform" target="_blank" rel="noopener">Explore Tideway <svg aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
+            <p>At SwitchLink Africa, I connected Kenya to payment partners in Ethiopia, Tanzania, Uganda, India, Japan and China. I also integrated mobile money providers so recipients in East Africa could receive transfers directly in their wallets.</p>
+            <a href="https://www.upesi.co.ke/" target="_blank" rel="noopener">Upesi <svg aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
           </div>
-        </div>
+        </details>
+        <details>
+          <summary>
+            <svg class="work-icon" viewBox="0 0 32 32" aria-hidden="true">
+              <path d="M4 23V6h24v17H4Zm12 0v4m-6 0h12"/><path class="accent" d="M8 15h4l3-6 4 10 2-4h3"/>
+            </svg>
+            <span><strong>OpenSearch observability</strong>
+              Lowered monitoring costs while keeping production logs and real-time alerts available to the team.
+            </span>
+            <svg class="expand" aria-hidden="true"><use href="#plus"/></svg>
+          </summary>
+          <div class="case">
+            <p>As Dynatrace costs grew, I designed and deployed an OpenSearch alternative. I built pipelines to collect and aggregate application logs, then configured alerts so engineers could trace failures across services.</p>
+          </div>
+        </details>
+        <details class="earlier">
+          <summary>Earlier projects <svg class="expand" aria-hidden="true"><use href="#plus"/></svg></summary>
+          <div class="case">
+            <h3>University of Embu</h3>
+            <p>I built internal tools for student onboarding, contract tracking and Moodle analytics used by thousands of students and staff.</p>
+            <a href="https://apps.embuni.ac.ke/" target="_blank" rel="noopener">Campus portal <svg aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
+            <h3>Rivest Enterprises</h3>
+            <p>I developed a mobile payments app for a trading platform and built school management tools that sent real-time updates to parents.</p>
+            <a href="https://app.abepayy.com/" target="_blank" rel="noopener">Mobile payments app <svg aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
+          </div>
+        </details>
       </div>
-    </div>
-    <div class="meta-item">
-      <svg class="meta-icon" viewBox="0 0 28 28" aria-hidden="true">
-        <path class="wash wash-b" d="M14 2.7c6.3 0 11.3 4.6 11.1 10.7-.2 6-5.2 10.9-11.5 10.7C7.5 23.9 2.8 18.9 3 12.9 3.2 6.9 8 2.7 14 2.7Z" />
-        <path class="sketch" d="M14 3.6a10 10 0 1 1-.2 0Z" />
-        <path class="sketch" d="M14 8.6 17 14l-3 5.4-3-5.4Z" />
-      </svg>
+    </section>
+
+    <section class="chapter" id="experience">
       <div>
-        <p class="meta-key">Location</p>
-        <p class="meta-val">Nairobi, Kenya · Open to remote &amp; distributed teams</p>
+        <h2>Experience</h2>
+        <a class="text-link" href="NGIGI%20SIMON%20GATHARIKI%20CV.pdf" download>
+          Download CV <svg aria-hidden="true"><use href="#download"/></svg>
+        </a>
       </div>
-    </div>
-  </div>
+      <ol class="jobs">
+        <li>
+          <h3>Technical Lead</h3>
+          <span><a href="https://scytalesystems.tech" target="_blank" rel="noopener">Scytale Systems</a></span>
+          <small>Oct 2025 – Present</small>
+        </li>
+        <li>
+          <h3>Software Engineer</h3>
+          <span>SwitchLink Africa</span>
+          <small>Feb 2023 – Apr 2025</small>
+        </li>
+        <li>
+          <h3>Part-time Lecturer</h3>
+          <span>University of Embu</span>
+          <small>Jan 2022 – Aug 2022</small>
+        </li>
+        <li>
+          <h3>ICT Support Officer</h3>
+          <span>University of Embu</span>
+          <small>Apr 2021 – Apr 2022</small>
+        </li>
+        <li>
+          <h3>Software Developer</h3>
+          <span>Rivest Enterprises</span>
+          <small>Jul 2018 – Oct 2020</small>
+        </li>
+      </ol>
+    </section>
 
-  <div style="grid-column: 1 / -1; margin-top: 1rem;" class="reveal">
-    <p class="section-label">Field Notes &amp; Personal Workbench</p>
-    <p class="hand-note" style="font-size:1.3rem; transform: rotate(-1.2deg); margin: 0.1rem 0 0.2rem; color: var(--pencil2);">✎ sketches, solder smoke, and side quests</p>
-    <div class="sketchbook-gallery" aria-label="Workbench sketchbook gallery">
-      <figure class="polaroid-shot">
-        <div class="polaroid-art"><img src="assets/workbench-drone.svg" alt="Drone build and ESC tuning bench (replace with your photo)" loading="lazy" decoding="async" /></div>
-        <figcaption class="polaroid-meta">
-          <p class="polaroid-kicker">Hardware bench</p>
-          <p class="polaroid-title">Drone builds &amp; tuning</p>
-          <p class="polaroid-note">Soldering, rebuilding ESC motor drivers, and dialing in telemetry controllers.</p>
-        </figcaption>
-      </figure>
-
-      <figure class="polaroid-shot">
-        <div class="polaroid-art"><img src="assets/workbench-rom.svg" alt="Legacy device and custom ROM hacking (replace with your photo)" loading="lazy" decoding="async" /></div>
-        <figcaption class="polaroid-meta">
-          <p class="polaroid-kicker">Device revival</p>
-          <p class="polaroid-title">Legacy ROM hacking</p>
-          <p class="polaroid-note">Flashing custom Android ROMs, kernel tweaks, and repurposing old hardware as edge nodes.</p>
-        </figcaption>
-      </figure>
-
-      <figure class="polaroid-shot">
-        <div class="polaroid-art"><img src="assets/workbench-sketch.svg" alt="Pencil blueprint and technical sketching (replace with your photo)" loading="lazy" decoding="async" /></div>
-        <figcaption class="polaroid-meta">
-          <p class="polaroid-kicker">Visual craft</p>
-          <p class="polaroid-title">Pencil &amp; blueprints</p>
-          <p class="polaroid-note">Hand-drawn colored-pencil blueprints, technical diagramming, and freehand sketching.</p>
-        </figcaption>
-      </figure>
-
-      <figure class="polaroid-shot">
-        <div class="polaroid-art"><img src="assets/workbench-reading.svg" alt="Reading desk with DDIA and Kafka notes (replace with your photo)" loading="lazy" decoding="async" /></div>
-        <figcaption class="polaroid-meta">
-          <p class="polaroid-kicker">Currently reading</p>
-          <p class="polaroid-title">DDIA &amp; event streams</p>
-          <p class="polaroid-note"><em>Designing Data-Intensive Applications</em> by Martin Kleppmann, plus Kafka event-sourcing guides.</p>
-        </figcaption>
-      </figure>
-    </div>
-  </div>
-  <img src="assets/illus-gear.svg" alt="" class="spot-illus spot-about-gear float" width="200" height="200" loading="lazy" decoding="async" aria-hidden="true" />
-  <img src="assets/illus-acacia.svg" alt="" class="spot-illus spot-about-acacia float-slow" width="200" height="170" loading="lazy" decoding="async" aria-hidden="true" />
-  <svg class="torn-edge" viewBox="0 0 1400 26" preserveAspectRatio="none" aria-hidden="true">
-    <path
-            d="M0,26 L0,14 L40,18 L80,8 L120,16 L160,6 L200,15 L240,9 L280,17 L320,5 L360,14 L400,8 L440,16 L480,6 L520,15 L560,9 L600,17 L640,5 L680,14 L720,8 L760,16 L800,6 L840,15 L880,9 L920,17 L960,5 L1000,14 L1040,8 L1080,16 L1120,6 L1160,15 L1200,9 L1240,17 L1280,5 L1320,14 L1360,8 L1400,14 L1400,26 Z" />
-  </svg>
-</section>
-
-<!-- EXPERIENCE -->
-<section id="experience">
-  <img src="assets/illus-constellation.svg" alt="" class="spot-illus spot-exp-constellation float-slow" width="300" height="180" loading="lazy" decoding="async" aria-hidden="true" />
-  <img src="assets/illus-robotarm.svg" alt="" class="spot-illus spot-exp-robotarm float" width="200" height="180" loading="lazy" decoding="async" aria-hidden="true" />
-  <p class="section-label">02 — Experience</p>
-  <h2 class="section-title reveal">Where I've built things</h2>
-
-  <div class="timeline">
-
-    <div class="timeline-item reveal">
-      <svg class="tl-dot" viewBox="0 0 20 20" aria-hidden="true">
-        <path fill="var(--accent)"
-              d="M10 2.2c3 0 6.6 1.9 7.1 5.4.5 3.5-2 7.1-5.6 8.1-3.8 1.1-7.8-1-8.6-4.5C2.1 7.6 5 2.8 10 2.2Z" />
-      </svg>
-      <div class="tl-meta">
-        <p class="tl-period">Oct 2025 — Present</p>
-        <p class="tl-company">Scytale Systems</p>
-        <span class="tl-badge">Current</span>
-      </div>
-      <div class="tl-content">
-        <h3 class="tl-role">Technical Lead</h3>
-        <ul class="tl-points">
-          <li class="tl-highlight">Leading architecture of a full-stack AML compliance platform: screening,
-            transaction monitoring, risk scoring, investigations &amp; regulatory reporting.</li>
-          <li>Led end-to-end frontend development of a high-security AML compliance platform UI, ensuring
-            production reliability and seamless UX.</li>
-          <li>Designing the core AML rules engine and alerting workflows for financial crime detection.</li>
-          <li>Building real-time and batch ETL pipelines for large-scale financial data processing and analytics.</li>
-          <li>Driving cross-functional collaboration across QA, product, and business teams to deliver a
-            production-ready compliance platform.</li>
-          <li>Overseeing system stability, monitoring, and operational readiness of production services.</li>
-          <li>Designing workflows for secure data processing and regulatory reporting.</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="timeline-item reveal">
-      <svg class="tl-dot" viewBox="0 0 20 20" aria-hidden="true">
-        <path fill="var(--exp-muted)"
-              d="M10 2.2c3 0 6.6 1.9 7.1 5.4.5 3.5-2 7.1-5.6 8.1-3.8 1.1-7.8-1-8.6-4.5C2.1 7.6 5 2.8 10 2.2Z" />
-      </svg>
-      <div class="tl-meta">
-        <p class="tl-period">Feb 2023 — Apr 2025</p>
-        <p class="tl-company">SwitchLink Africa</p>
-        <span class="tl-badge">2 yrs</span>
-      </div>
-      <div class="tl-content">
-        <h3 class="tl-role">Software Engineer</h3>
-        <ul class="tl-points">
-          <li class="tl-highlight">Increased transaction throughput from &lt;1,000 to 4,333 TPM; reduced worst-case
-            TAT from 30 minutes to &lt;50 seconds.</li>
-          <li>Architected and deployed an OpenSearch-based observability platform, replacing Dynatrace and
-            significantly reducing monitoring costs.</li>
-          <li>Led API gateway migration from Javalin to Spring, improving performance, reliability and scalability at
-            scale.</li>
-          <li>Designed and implemented cross-border payment integrations across Ethiopia, Tanzania, Uganda, India,
-            Japan, and China.</li>
-          <li>Delivered new mobile money integrations expanding regional payout capabilities across East Africa.</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="timeline-item reveal">
-      <svg class="tl-dot" viewBox="0 0 20 20" aria-hidden="true">
-        <path fill="var(--exp-muted)"
-              d="M10 2.2c3 0 6.6 1.9 7.1 5.4.5 3.5-2 7.1-5.6 8.1-3.8 1.1-7.8-1-8.6-4.5C2.1 7.6 5 2.8 10 2.2Z" />
-      </svg>
-      <div class="tl-meta">
-        <p class="tl-period">Jan 2022 — Aug 2022</p>
-        <p class="tl-company">University of Embu</p>
-        <span class="tl-badge">Part-time Lecturer</span>
-      </div>
-      <div class="tl-content">
-        <h3 class="tl-role">Part-time Lecturer</h3>
-        <ul class="tl-points">
-          <li>Delivered training in Cloud Computing and Desktop Publishing to undergraduate students.</li>
-          <li>Provided hands-on ICT lab support, assisting students with system usage, applications, and
-            practical exercises.</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="timeline-item reveal">
-      <svg class="tl-dot" viewBox="0 0 20 20" aria-hidden="true">
-        <path fill="var(--exp-muted)"
-              d="M10 2.2c3 0 6.6 1.9 7.1 5.4.5 3.5-2 7.1-5.6 8.1-3.8 1.1-7.8-1-8.6-4.5C2.1 7.6 5 2.8 10 2.2Z" />
-      </svg>
-      <div class="tl-meta">
-        <p class="tl-period">Apr 2021 — Apr 2022</p>
-        <p class="tl-company">University of Embu</p>
-        <span class="tl-badge">ICT Support Officer</span>
-      </div>
-      <div class="tl-content">
-        <h3 class="tl-role">ICT Support Officer</h3>
-        <ul class="tl-points">
-          <li>Provided end-user IT support for staff and students across hardware, software, and network
-            issues.</li>
-          <li>Administered and supported Microsoft 365 and Google Workspace accounts and services.</li>
-          <li>Maintained ICT infrastructure including workstations, peripherals, and shared systems.</li>
-          <li>Managed and supported Moodle LMS, improving availability and user experience.</li>
-          <li>Built and maintained internal web systems for institutional operations.</li>
-          <li>Coordinated with vendors for ICT support, maintenance, and procurement issues.</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="timeline-item reveal">
-      <svg class="tl-dot" viewBox="0 0 20 20" aria-hidden="true">
-        <path fill="var(--exp-muted)"
-              d="M10 2.2c3 0 6.6 1.9 7.1 5.4.5 3.5-2 7.1-5.6 8.1-3.8 1.1-7.8-1-8.6-4.5C2.1 7.6 5 2.8 10 2.2Z" />
-      </svg>
-      <div class="tl-meta">
-        <p class="tl-period">Jul 2018 — Oct 2020</p>
-        <p class="tl-company">Rivest Enterprises</p>
-        <span class="tl-badge">Early career</span>
-      </div>
-      <div class="tl-content">
-        <h3 class="tl-role">Software Developer</h3>
-        <ul class="tl-points">
-          <li>Developed a mobile payment application for a trading platform.</li>
-          <li>Implemented school management systems, improving operational efficiency and real-time communication.
-          </li>
-        </ul>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<!-- SKILLS -->
-<section id="skills">
-  <img src="assets/illus-terminal.svg" alt="" class="spot-illus spot-skills-terminal float-slow" width="240" height="170" loading="lazy" decoding="async" aria-hidden="true" />
-  <img src="assets/illus-server.svg" alt="" class="spot-illus spot-skills-server float" width="200" height="200" loading="lazy" decoding="async" aria-hidden="true" />
-  <img src="assets/illus-drone.svg" alt="" class="spot-illus spot-skills-drone float-slow" width="220" height="160" loading="lazy" decoding="async" aria-hidden="true" />
-  <img src="assets/illus-circuit.svg" alt="" class="spot-illus spot-skills-circuit float" width="200" height="180" loading="lazy" decoding="async" aria-hidden="true" />
-  <div>
-    <p class="section-label">03 — Skills</p>
-    <h2 class="section-title reveal">Technical Stack</h2>
-    <div class="skill-groups reveal">
+    <section class="chapter" id="skills">
+      <h2>Expertise</h2>
       <div>
-        <p class="skill-group-label">Frontend Engineering</p>
-        <div class="skill-tags">
-          <span class="tag core">React</span>
-          <span class="tag core">NextJS</span>
-          <span class="tag">JS / TypeScript</span>
-          <span class="tag">Material Design</span>
-          <span class="tag">State Management</span>
-        </div>
+        <dl class="stack">
+          <div>
+            <dt>Backend</dt>
+            <dd><svg aria-hidden="true"><use href="assets/technologies.svg#java"/></svg>Java</dd>
+            <dd><svg aria-hidden="true"><use href="assets/technologies.svg#spring"/></svg>Spring Boot</dd>
+            <dd><svg aria-hidden="true"><use href="assets/technologies.svg#nodejs"/></svg>Node.js</dd>
+            <dd><svg aria-hidden="true"><use href="assets/technologies.svg#api"/></svg>REST APIs</dd>
+          </div>
+          <div>
+            <dt>Distributed systems</dt>
+            <dd><svg aria-hidden="true"><use href="assets/technologies.svg#apachekafka"/></svg>Kafka</dd>
+            <dd><svg aria-hidden="true"><use href="assets/technologies.svg#rabbitmq"/></svg>RabbitMQ</dd>
+            <dd><svg aria-hidden="true"><use href="assets/technologies.svg#stream"/></svg>Event streams</dd>
+            <dd><svg aria-hidden="true"><use href="assets/technologies.svg#etl"/></svg>ETL pipelines</dd>
+          </div>
+          <div>
+            <dt>Databases</dt>
+            <dd><svg aria-hidden="true"><use href="assets/technologies.svg#postgresql"/></svg>PostgreSQL</dd>
+            <dd><svg aria-hidden="true"><use href="assets/technologies.svg#mysql"/></svg>MySQL</dd>
+            <dd><svg aria-hidden="true"><use href="assets/technologies.svg#mongodb"/></svg>MongoDB</dd>
+            <dd><svg aria-hidden="true"><use href="assets/technologies.svg#redis"/></svg>Redis</dd>
+          </div>
+          <div>
+            <dt>Observability</dt>
+            <dd><svg aria-hidden="true"><use href="assets/technologies.svg#opensearch"/></svg>OpenSearch</dd>
+            <dd><svg aria-hidden="true"><use href="assets/technologies.svg#elasticsearch"/></svg>ELK Stack</dd>
+            <dd><svg aria-hidden="true"><use href="assets/technologies.svg#logs"/></svg>Log pipelines</dd>
+            <dd><svg aria-hidden="true"><use href="assets/technologies.svg#alerts"/></svg>Alerting</dd>
+          </div>
+          <div>
+            <dt>Infrastructure</dt>
+            <dd><svg aria-hidden="true"><use href="assets/technologies.svg#amazonwebservices"/></svg>AWS</dd>
+            <dd><svg aria-hidden="true"><use href="assets/technologies.svg#googlecloud"/></svg>Google Cloud</dd>
+            <dd><svg aria-hidden="true"><use href="assets/technologies.svg#docker"/></svg>Docker</dd>
+            <dd><svg aria-hidden="true"><use href="assets/technologies.svg#githubactions"/></svg>GitHub Actions</dd>
+          </div>
+          <div>
+            <dt>Frontend</dt>
+            <dd><svg aria-hidden="true"><use href="assets/technologies.svg#react"/></svg>React</dd>
+            <dd><svg aria-hidden="true"><use href="assets/technologies.svg#nextjs"/></svg>Next.js</dd>
+            <dd><svg aria-hidden="true"><use href="assets/technologies.svg#typescript"/></svg>TypeScript</dd>
+            <dd><svg aria-hidden="true"><use href="assets/technologies.svg#playwright"/></svg>Playwright</dd>
+          </div>
+        </dl>
+        <details class="credentials">
+          <summary>Education &amp; credentials <svg class="expand" aria-hidden="true"><use href="#plus"/></svg></summary>
+          <div class="case">
+            <p>BSc in Information Technology, Kirinyaga University</p>
+            <h3>Google Cloud skill badges</h3>
+            <a href="https://www.credly.com/badges/65d03828-3fdf-4f2c-a90f-0c97b6c4a1ca/public_url" target="_blank" rel="noopener">Load balancing on Compute Engine <svg aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
+            <a href="https://www.credly.com/badges/e8c7615d-430d-4dee-a5b1-f053073d6a78/public_url" target="_blank" rel="noopener">Kubernetes application deployment <svg aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
+            <a href="https://www.credly.com/badges/c555858f-090e-4c86-8ebc-a5955332cd30/public_url" target="_blank" rel="noopener">Infrastructure with Terraform <svg aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
+          </div>
+        </details>
       </div>
+    </section>
+
+    <section class="chapter" id="beyond">
+      <h2>Beyond work</h2>
+      <div class="bio">
+        <p>At my workbench, I build drones, flash custom ROMs onto old Android phones and sketch technical drawings in pencil.</p>
+        <p>I’m reading <cite><a href="https://dataintensive.net/" target="_blank" rel="noopener">Designing Data-Intensive Applications</a></cite> by Martin Kleppmann.</p>
+        <a id="hashnode" class="text-link" href="https://hashnode.com/@gatharikih" target="_blank" rel="noopener">
+          My writing on Hashnode <svg aria-hidden="true"><use href="#arrow-up-right"/></svg>
+        </a>
+      </div>
+    </section>
+
+    <section class="chapter" id="contact">
+      <h2>Get in touch</h2>
       <div>
-        <p class="skill-group-label">Backend &amp; Systems</p>
-        <div class="skill-tags">
-          <span class="tag core">Java</span>
-          <span class="tag core">Spring Boot</span>
-          <span class="tag core">Node.js</span>
-          <span class="tag">REST APIs</span>
-          <span class="tag">Microservices</span>
+        <p>I’m open to senior backend and technical lead roles in Nairobi or with remote teams.</p>
+        <div class="email">
+          <button class="btn" id="showEmail" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>
+            Show email
+          </button>
+          <a id="emailAddress" hidden></a>
+          <button class="icon-button" id="copyEmail" aria-label="Copy email address" title="Copy email address" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2"/></svg>
+          </button>
+          <noscript><a href="https://linkedin.com/in/gatharikih">Contact me on LinkedIn</a></noscript>
         </div>
       </div>
-      <div>
-        <p class="skill-group-label">Distributed Systems &amp; Messaging</p>
-        <div class="skill-tags">
-          <span class="tag core">Apache Kafka</span>
-          <span class="tag">RabbitMQ</span>
-          <span class="tag">Event-driven Architecture</span>
-          <span class="tag">ETL Pipelines</span>
-        </div>
-      </div>
-      <div>
-        <p class="skill-group-label">Cloud &amp; DevOps</p>
-        <div class="skill-tags">
-          <span class="tag core">AWS</span>
-          <span class="tag">GCP</span>
-          <span class="tag">Docker</span>
-          <span class="tag">CI/CD</span>
-          <span class="tag">GitHub Actions</span>
-          <span class="tag">Playwright</span>
-        </div>
-      </div>
-      <div>
-        <p class="skill-group-label">Data &amp; Storage</p>
-        <div class="skill-tags">
-          <span class="tag core">PostgreSQL</span>
-          <span class="tag">MySQL</span>
-          <span class="tag">MongoDB</span>
-          <span class="tag">Redis</span>
-        </div>
-      </div>
-      <div>
-        <p class="skill-group-label">Observability &amp; Reliability</p>
-        <div class="skill-tags">
-          <span class="tag core">OpenSearch</span>
-          <span class="tag">ELK Stack</span>
-          <span class="tag">Performance Optimisation</span>
-          <span class="tag">System Monitoring</span>
-        </div>
-      </div>
-    </div>
-  </div>
+    </section>
+  </main>
 
-  <div class="skills-right reveal">
-    <div class="perf-card">
-      <h3 class="perf-title">Performance Delivered</h3>
-      <div class="perf-metric">
-        <span class="before">Throughput: &lt;1,000 TPM</span>
-        <span class="arrow">→</span>
-        <span class="after">4,333 TPM</span>
-      </div>
-      <div class="perf-metric">
-        <span class="before">Worst-case TAT: 30 min</span>
-        <span class="arrow">→</span>
-        <span class="after">&lt;50 sec</span>
-      </div>
-      <div class="perf-metric">
-        <span class="before">Dynatrace costs</span>
-        <span class="arrow">→</span>
-        <span class="after">Replaced w/ OpenSearch</span>
-      </div>
-      <div class="perf-metric">
-        <span class="before">Javalin API gateway</span>
-        <span class="arrow">→</span>
-        <span class="after">Spring (scalable)</span>
-      </div>
-    </div>
+  <footer class="wrap">
+    <span>© <span id="year"></span> Gatharĩki Ngigĩ</span>
+    <button id="commands" aria-haspopup="dialog">Quick links <kbd>Ctrl K</kbd></button>
+    <a href="#home">Back to top <svg aria-hidden="true"><use href="#arrow-down"/></svg></a>
+  </footer>
 
-    <div class="perf-card">
-      <h3 class="perf-title">Domain Experience</h3>
-      <div class="perf-metric">
-        <span class="before">Cross-border payments</span>
-        <span class="after">6+ corridors</span>
-      </div>
-      <div class="perf-metric">
-        <span class="before">AML / Compliance platforms</span>
-        <span class="after">Current focus</span>
-      </div>
-      <div class="perf-metric">
-        <span class="before">Fintech infrastructure</span>
-        <span class="after">East Africa + Asia</span>
-      </div>
-      <div class="perf-metric">
-        <span class="before">Observability engineering</span>
-        <span class="after">Full platform builds</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- PROJECTS -->
-<section id="projects">
-  <img src="assets/illus-nodes.svg" alt="" class="spot-illus spot-projects-nodes float" width="220" height="160" loading="lazy" decoding="async" aria-hidden="true" />
-  <img src="assets/illus-paperplane.svg" alt="" class="spot-illus spot-projects-plane float-slow" width="240" height="160" loading="lazy" decoding="async" aria-hidden="true" />
-  <img src="assets/illus-mpesa.svg" alt="" class="spot-illus spot-projects-mpesa float-slow" width="180" height="200" loading="lazy" decoding="async" aria-hidden="true" />
-  <img src="assets/illus-payrails.svg" alt="" class="spot-illus spot-projects-payrails float" width="240" height="150" loading="lazy" decoding="async" aria-hidden="true" />
-  <p class="section-label">04 — Selected Engineering Work</p>
-  <h2 class="section-title reveal">Production Systems &amp; Case Studies</h2>
-  <p class="hand-note reveal" style="font-size: 1.35rem; transform: rotate(-1deg); margin: -1.75rem 0 2rem; color: var(--pencil2);">
-    ✎ Real production challenges, architected &amp; solved under peak traffic.
-  </p>
-  <div class="projects-grid">
-    <svg class="projects-pin" viewBox="0 0 30 46" aria-hidden="true">
-      <path class="sketch" fill="none"
-            d="M9 14.5V8.2c0-4 3.3-7.1 7.2-6.9 3.7.2 6.5 3.4 6.5 7.1v24.4c0 5.6-4.5 10.1-10.1 10.1S2.5 38.4 2.5 32.8V13.6c0-.9.7-1.6 1.6-1.6s1.6.7 1.6 1.6v17.7" />
-    </svg>
-
-    <div class="project-card reveal">
-      <span class="project-num">01</span>
-      <h3 class="project-title">AML Compliance Platform</h3>
-      <p class="project-desc">Architected a full-stack financial crime screening &amp; monitoring platform from scratch. Built real-time customer screening, transaction monitoring algorithms, custom risk scoring, and automated regulatory reporting with zero dropped alert events.</p>
-      <div class="project-impact">
-        <span class="impact-stamp">End-to-end AML</span>
-        <span class="impact-stamp">Zero dropped alerts</span>
-      </div>
-      <button class="case-toggle" type="button" aria-expanded="false"><span class="caret">▸</span> Case study</button>
-      <div class="case-study" hidden>
-        <div class="case-schematic" aria-hidden="true">
-          <svg viewBox="0 0 320 64" aria-hidden="true">
-            <rect class="cs-fill" x="4" y="14" rx="3" width="62" height="28" />
-            <rect class="cs-fill" x="86" y="10" rx="3" width="72" height="36" />
-            <rect class="cs-fill accent" x="178" y="14" rx="3" width="62" height="28" />
-            <rect class="cs-fill" x="260" y="14" rx="3" width="56" height="28" />
-            <line class="cs-line" x1="66" y1="28" x2="86" y2="28" />
-            <line class="cs-line accent" x1="158" y1="28" x2="178" y2="28" />
-            <line class="cs-line" x1="240" y1="28" x2="260" y2="28" />
-            <path class="cs-arrow" d="M82 28 l-5 -3 v6 z" /><path class="cs-arrow" d="M174 28 l-5 -3 v6 z" /><path class="cs-arrow" d="M256 28 l-5 -3 v6 z" />
-            <text class="cs-text strong" x="35" y="32" text-anchor="middle">Ingest</text>
-            <text class="cs-text" x="122" y="26" text-anchor="middle">Rules &amp;</text>
-            <text class="cs-text" x="122" y="37" text-anchor="middle">Scoring</text>
-            <text class="cs-text strong" x="209" y="32" text-anchor="middle">Alerts</text>
-            <text class="cs-text strong" x="288" y="32" text-anchor="middle">Reports</text>
-          </svg>
-        </div>
-        <div class="case-row"><span class="case-key">Challenge</span><span class="case-val">Deliver a production-grade compliance platform spanning screening, transaction monitoring, risk scoring, investigations, and regulatory reporting.</span></div>
-        <div class="case-row"><span class="case-key">Approach</span><span class="case-val">Designed core rules and alerting workflows, built real-time and batch ETL pipelines for large-scale financial data, and led cross-functional delivery for a reliable, secure UI and services.</span></div>
-        <div class="case-row"><span class="case-key">Impact</span><span class="case-val">A production-ready AML system with resilient processing, operational monitoring, and automated reporting foundations.</span></div>
-      </div>
-      <div class="project-tags">
-        <span class="ptag">Java</span><span class="ptag">Spring Boot</span><span class="ptag">Kafka</span><span
-              class="ptag">PostgreSQL</span><span class="ptag">AML</span>
-      </div>
-      <a class="project-link" href="https://scytalesystems.tech/aml-platform" target="_blank" rel="noopener" aria-label="View AML Compliance Platform live site">View
-        Live</a>
-    </div>
-
-    <div class="project-card reveal">
-      <span class="project-num">02</span>
-      <h3 class="project-title">OpenSearch Observability Platform</h3>
-      <p class="project-desc">Dynatrace monitoring bills were escalating rapidly. Designed &amp; deployed a full OpenSearch observability architecture with custom log pipelines, log aggregation, and real-time alerting — slashing observability costs while preserving 100% system visibility.</p>
-      <div class="project-impact">
-        <span class="impact-stamp">Cost reduced</span>
-        <span class="impact-stamp">Full visibility</span>
-      </div>
-      <button class="case-toggle" type="button" aria-expanded="false"><span class="caret">▸</span> Case study</button>
-      <div class="case-study" hidden>
-        <div class="case-schematic" aria-hidden="true">
-          <svg viewBox="0 0 320 64" aria-hidden="true">
-            <rect class="cs-fill" x="4" y="14" rx="3" width="58" height="28" />
-            <rect class="cs-fill" x="84" y="14" rx="3" width="70" height="28" />
-            <rect class="cs-fill accent" x="176" y="10" rx="3" width="74" height="36" />
-            <rect class="cs-fill" x="272" y="14" rx="3" width="44" height="28" />
-            <line class="cs-line" x1="62" y1="28" x2="84" y2="28" />
-            <line class="cs-line accent" x1="154" y1="28" x2="176" y2="28" />
-            <line class="cs-line" x1="250" y1="28" x2="272" y2="28" />
-            <path class="cs-arrow" d="M80 28 l-5 -3 v6 z" /><path class="cs-arrow" d="M172 28 l-5 -3 v6 z" /><path class="cs-arrow" d="M268 28 l-5 -3 v6 z" />
-            <text class="cs-text strong" x="33" y="26" text-anchor="middle">Apps</text>
-            <text class="cs-text" x="33" y="37" text-anchor="middle">&amp; logs</text>
-            <text class="cs-text strong" x="119" y="32" text-anchor="middle">Pipelines</text>
-            <text class="cs-text strong" x="213" y="32" text-anchor="middle">OpenSearch</text>
-            <text class="cs-text" x="294" y="26" text-anchor="middle">Alerts</text>
-            <text class="cs-text" x="294" y="37" text-anchor="middle">&amp; views</text>
-          </svg>
-        </div>
-        <div class="case-row"><span class="case-key">Challenge</span><span class="case-val">Monitoring spend was escalating under Dynatrace while teams still needed deep, reliable production visibility.</span></div>
-        <div class="case-row"><span class="case-key">Approach</span><span class="case-val">Architected and deployed an OpenSearch-based observability stack with custom log pipelines, aggregation, and real-time alerting.</span></div>
-        <div class="case-row"><span class="case-key">Impact</span><span class="case-val">Significantly lower observability costs with preserved end-to-end system visibility and faster operational insight.</span></div>
-        <div class="case-metrics" aria-label="Before and after comparison">
-          <div class="metric-compare"><span>Cost</span><div class="metric-bars"><i class="before-bar" style="width:100%"></i><i class="after-bar" style="width:32%"></i></div><span class="delta">↓ major</span></div>
-          <div class="metric-compare"><span>Visibility</span><div class="metric-bars"><i class="before-bar" style="width:100%"></i><i class="after-bar" style="width:100%"></i></div><span class="delta">100%</span></div>
-          <p class="metric-note">illustrative comparison: cost reduced while coverage retained</p>
-        </div>
-      </div>
-      <div class="project-tags">
-        <span class="ptag">OpenSearch</span><span class="ptag">ELK</span><span class="ptag">Monitoring</span><span
-              class="ptag">AWS</span>
-      </div>
-    </div>
-
-    <div class="project-card reveal">
-      <span class="project-num">03</span>
-      <h3 class="project-title project-title-row">Cross-Border Payments Engine
-        <svg class="route-doodle" viewBox="0 0 34 20" aria-hidden="true">
-          <path class="sketch" fill="none" d="M2 16c6-9 14-14 22-13 3 .3 6 1.5 8 3" />
-          <path class="plane" d="M28 3.2 34 5.4 28.4 7 27 10.6 25.6 7 20.8 6.1Z" />
-        </svg>
-      </h3>
-      <p class="project-desc">Architected multi-corridor cross-border payment rails connecting Kenya, Ethiopia, Tanzania, Uganda, India, Japan, and China. Built resilient mobile money payout terminations handling real-time currency settlement.</p>
-      <div class="project-impact">
-        <span class="impact-stamp">6+ corridors</span>
-        <span class="impact-stamp">Real-time settlement</span>
-      </div>
-      <button class="case-toggle" type="button" aria-expanded="false"><span class="caret">▸</span> Case study</button>
-      <div class="case-study" hidden>
-        <div class="case-schematic" aria-hidden="true">
-          <svg viewBox="0 0 320 72" aria-hidden="true">
-            <circle class="cs-fill accent" cx="70" cy="36" r="16" />
-            <text class="cs-text strong" x="70" y="39" text-anchor="middle">KE</text>
-            <g class="cs-text">
-              <circle class="cs-fill" cx="170" cy="12" r="9" /><text x="170" y="15" text-anchor="middle">ET</text>
-              <circle class="cs-fill" cx="210" cy="30" r="9" /><text x="210" y="33" text-anchor="middle">TZ</text>
-              <circle class="cs-fill" cx="170" cy="60" r="9" /><text x="170" y="63" text-anchor="middle">UG</text>
-              <circle class="cs-fill" cx="250" cy="12" r="9" /><text x="250" y="15" text-anchor="middle">IN</text>
-              <circle class="cs-fill" cx="290" cy="36" r="9" /><text x="290" y="39" text-anchor="middle">JP</text>
-              <circle class="cs-fill" cx="250" cy="60" r="9" /><text x="250" y="63" text-anchor="middle">CN</text>
-            </g>
-            <path class="cs-line accent" d="M86 32 L161 14 M86 36 L201 30 M86 40 L161 58 M86 30 L241 14 M86 36 L281 36 M86 42 L241 58" />
-            <text class="cs-text" x="70" y="62" text-anchor="middle">Rails hub</text>
-          </svg>
-        </div>
-        <div class="case-row"><span class="case-key">Challenge</span><span class="case-val">Enable reliable cross-border payouts across diverse markets and mobile money ecosystems with strict correctness and uptime needs.</span></div>
-        <div class="case-row"><span class="case-key">Approach</span><span class="case-val">Designed and integrated multi-corridor payment rails and payout terminations, coordinating APIs and partner integrations across regions.</span></div>
-        <div class="case-row"><span class="case-key">Impact</span><span class="case-val">Expanded regional and international payout capabilities connecting East Africa and Asia on resilient rails.</span></div>
-      </div>
-      <div class="project-tags">
-        <span class="ptag">Java</span><span class="ptag">REST APIs</span><span class="ptag">Fintech</span><span
-              class="ptag">Mobile Money</span>
-      </div>
-      <a class="project-link" href="https://www.upesi.co.ke/" target="_blank" rel="noopener" aria-label="View Cross-Border Payments Engine live site">View Live</a>
-    </div>
-
-    <div class="project-card reveal">
-      <span class="project-num">04</span>
-      <h3 class="project-title">API Gateway Migration</h3>
-      <p class="project-desc">The legacy Javalin gateway chokepoint was creating 30-minute worst-case delays during holiday traffic spikes. Led full gateway re-architecture to Spring Boot, boosting throughput to 4,333 TPM and cutting turnaround latency under 50 seconds.</p>
-      <div class="project-impact">
-        <span class="impact-stamp">4,333 TPM</span>
-        <span class="impact-stamp">&lt;50s TAT</span>
-      </div>
-      <button class="case-toggle" type="button" aria-expanded="false"><span class="caret">▸</span> Case study</button>
-      <div class="case-study" hidden>
-        <div class="case-schematic" aria-hidden="true">
-          <svg viewBox="0 0 320 64" aria-hidden="true">
-            <rect class="cs-fill" x="4" y="16" rx="3" width="54" height="24" />
-            <rect class="cs-fill accent" x="90" y="10" rx="3" width="86" height="36" />
-            <rect class="cs-fill" x="208" y="8" rx="3" width="48" height="18" />
-            <rect class="cs-fill" x="208" y="34" rx="3" width="48" height="18" />
-            <rect class="cs-fill" x="266" y="20" rx="3" width="50" height="20" />
-            <line class="cs-line" x1="58" y1="28" x2="90" y2="28" />
-            <line class="cs-line accent" x1="176" y1="22" x2="208" y2="17" />
-            <line class="cs-line accent" x1="176" y1="34" x2="208" y2="43" />
-            <line class="cs-line" x1="256" y1="17" x2="266" y2="24" />
-            <line class="cs-line" x1="256" y1="43" x2="266" y2="36" />
-            <path class="cs-arrow" d="M86 28 l-5 -3 v6 z" /><path class="cs-arrow" d="M204 17 l-5 -2 v5 z" /><path class="cs-arrow" d="M204 43 l-5 -3 v5 z" />
-            <text class="cs-text strong" x="31" y="32" text-anchor="middle">Clients</text>
-            <text class="cs-text strong" x="133" y="26" text-anchor="middle">Spring</text>
-            <text class="cs-text" x="133" y="38" text-anchor="middle">Gateway</text>
-            <text class="cs-text" x="232" y="20" text-anchor="middle">Svc A</text>
-            <text class="cs-text" x="232" y="46" text-anchor="middle">Svc B</text>
-            <text class="cs-text strong" x="291" y="34" text-anchor="middle">4.3k TPM</text>
-          </svg>
-        </div>
-        <div class="case-row"><span class="case-key">Challenge</span><span class="case-val">A legacy gateway became a chokepoint under peak load, driving worst-case turnaround times up to 30 minutes during traffic spikes.</span></div>
-        <div class="case-row"><span class="case-key">Approach</span><span class="case-val">Led a full gateway migration and re-architecture from Javalin to Spring Boot to improve scalability, reliability, and performance.</span></div>
-        <div class="case-row"><span class="case-key">Impact</span><span class="case-val">Throughput increased to 4,333 TPM and worst-case TAT dropped to under 50 seconds.</span></div>
-        <div class="case-metrics" aria-label="Before and after performance metrics">
-          <div class="metric-compare"><span>TAT</span><div class="metric-bars"><i class="before-bar" style="width:100%"></i><i class="after-bar" style="width:3%"></i></div><span class="delta">30m → &lt;50s</span></div>
-          <div class="metric-compare"><span>TPM</span><div class="metric-bars"><i class="before-bar" style="width:23%"></i><i class="after-bar" style="width:100%"></i></div><span class="delta">&lt;1k → 4,333</span></div>
-        </div>
-      </div>
-      <div class="project-tags">
-        <span class="ptag">Spring Boot</span><span class="ptag">Javalin</span><span
-              class="ptag">Performance</span><span class="ptag">Microservices</span>
-      </div>
-      <a class="project-link" href="https://www.upesi.co.ke/" target="_blank" rel="noopener" aria-label="View API Gateway Migration project live site">View Live</a>
-    </div>
-
-    <div class="project-card reveal">
-      <span class="project-num">05</span>
-      <h3 class="project-title">University Internal Platforms</h3>
-      <p class="project-desc">Designed and shipped operational web tools for campus operations, contract tracking, student onboarding portals, and Moodle LMS analytics dashboards serving thousands of active students and faculty.</p>
-      <div class="project-impact">
-        <span class="impact-stamp">Campus-wide tools</span>
-        <span class="impact-stamp">1000s of users</span>
-      </div>
-      <button class="case-toggle" type="button" aria-expanded="false"><span class="caret">▸</span> Case study</button>
-      <div class="case-study" hidden>
-        <div class="case-schematic" aria-hidden="true">
-          <svg viewBox="0 0 320 64" aria-hidden="true">
-            <rect class="cs-fill" x="4" y="12" rx="3" width="64" height="32" />
-            <rect class="cs-fill accent" x="98" y="8" rx="3" width="90" height="40" />
-            <rect class="cs-fill" x="218" y="8" rx="3" width="46" height="18" />
-            <rect class="cs-fill" x="218" y="32" rx="3" width="46" height="18" />
-            <rect class="cs-fill" x="274" y="18" rx="3" width="42" height="22" />
-            <line class="cs-line" x1="68" y1="28" x2="98" y2="28" />
-            <line class="cs-line accent" x1="188" y1="22" x2="218" y2="17" />
-            <line class="cs-line accent" x1="188" y1="36" x2="218" y2="41" />
-            <line class="cs-line" x1="264" y1="17" x2="274" y2="24" />
-            <line class="cs-line" x1="264" y1="41" x2="274" y2="34" />
-            <path class="cs-arrow" d="M94 28 l-5 -3 v6 z" /><path class="cs-arrow" d="M214 17 l-5 -2 v5 z" /><path class="cs-arrow" d="M214 41 l-5 -3 v5 z" />
-            <text class="cs-text strong" x="36" y="26" text-anchor="middle">Students</text>
-            <text class="cs-text" x="36" y="37" text-anchor="middle">&amp; staff</text>
-            <text class="cs-text strong" x="143" y="26" text-anchor="middle">Portals &amp;</text>
-            <text class="cs-text" x="143" y="38" text-anchor="middle">LMS tools</text>
-            <text class="cs-text" x="241" y="20" text-anchor="middle">Ops</text>
-            <text class="cs-text" x="241" y="44" text-anchor="middle">Moodle</text>
-            <text class="cs-text strong" x="295" y="33" text-anchor="middle">Data</text>
-          </svg>
-        </div>
-        <div class="case-row"><span class="case-key">Challenge</span><span class="case-val">Support diverse operational needs across campus with dependable internal systems for staff and students.</span></div>
-        <div class="case-row"><span class="case-key">Approach</span><span class="case-val">Built and maintained web platforms and Moodle-related tooling for operations, onboarding, tracking, and analytics workflows.</span></div>
-        <div class="case-row"><span class="case-key">Impact</span><span class="case-val">Improved availability and day-to-day efficiency for thousands of active students and faculty.</span></div>
-      </div>
-      <div class="project-tags">
-        <span class="ptag">Node.js</span><span class="ptag">MySQL</span><span class="ptag">Moodle</span><span
-              class="ptag">Web Apps</span>
-      </div>
-      <a class="project-link" href="https://apps.embuni.ac.ke/" target="_blank" rel="noopener" aria-label="View University Internal Platforms live site">View Live</a>
-    </div>
-
-    <div class="project-card reveal">
-      <span class="project-num">06</span>
-      <h3 class="project-title">Mobile Payment Application</h3>
-      <p class="project-desc">Developed a mobile payment application for a trading ecosystem at Rivest Enterprises, alongside school management tools that streamlined operational workflows and real-time parent notifications.</p>
-      <div class="project-impact">
-        <span class="impact-stamp">Payments</span>
-        <span class="impact-stamp">Real-time updates</span>
-      </div>
-      <button class="case-toggle" type="button" aria-expanded="false"><span class="caret">▸</span> Case study</button>
-      <div class="case-study" hidden>
-        <div class="case-schematic" aria-hidden="true">
-          <svg viewBox="0 0 320 64" aria-hidden="true">
-            <rect class="cs-fill" x="10" y="8" rx="6" width="34" height="44" />
-            <rect class="cs-fill" x="16" y="14" width="22" height="28" rx="2" />
-            <rect class="cs-fill accent" x="84" y="14" rx="3" width="78" height="28" />
-            <rect class="cs-fill" x="196" y="8" rx="3" width="54" height="20" />
-            <rect class="cs-fill" x="196" y="34" rx="3" width="54" height="20" />
-            <rect class="cs-fill" x="266" y="18" rx="3" width="44" height="24" />
-            <line class="cs-line" x1="44" y1="28" x2="84" y2="28" />
-            <line class="cs-line accent" x1="162" y1="22" x2="196" y2="18" />
-            <line class="cs-line accent" x1="162" y1="34" x2="196" y2="44" />
-            <line class="cs-line" x1="250" y1="18" x2="266" y2="24" />
-            <line class="cs-line" x1="250" y1="44" x2="266" y2="36" />
-            <path class="cs-arrow" d="M80 28 l-5 -3 v6 z" /><path class="cs-arrow" d="M192 18 l-5 -2 v5 z" /><path class="cs-arrow" d="M192 44 l-5 -3 v5 z" />
-            <text class="cs-text strong" x="27" y="58" text-anchor="middle">App</text>
-            <text class="cs-text strong" x="123" y="32" text-anchor="middle">Payment API</text>
-            <text class="cs-text" x="223" y="22" text-anchor="middle">Settle</text>
-            <text class="cs-text" x="223" y="48" text-anchor="middle">Notify</text>
-            <text class="cs-text strong" x="288" y="34" text-anchor="middle">Live</text>
-          </svg>
-        </div>
-        <div class="case-row"><span class="case-key">Challenge</span><span class="case-val">Enable mobile payments for a trading ecosystem and improve communication workflows for school operations.</span></div>
-        <div class="case-row"><span class="case-key">Approach</span><span class="case-val">Developed a mobile payment application and complementary school management tools focused on operational efficiency.</span></div>
-        <div class="case-row"><span class="case-key">Impact</span><span class="case-val">Streamlined transactions and real-time parent notifications within the supported workflows.</span></div>
-      </div>
-      <div class="project-tags">
-        <span class="ptag">Mobile</span><span class="ptag">Payments</span><span class="ptag">Java</span>
-      </div>
-      <a class="project-link" href="https://app.abepayy.com/" target="_blank" rel="noopener" aria-label="View Mobile Payment Application live site">View Live</a>
-    </div>
-
-  </div>
-</section>
-
-<!-- CONTACT -->
-<section id="contact">
-  <img src="assets/illus-coffee.svg" alt="" class="spot-illus spot-contact-coffee float-slow" width="180" height="180" loading="lazy" decoding="async" aria-hidden="true" />
-  <img src="assets/illus-paperplane.svg" alt="" class="spot-illus spot-contact-plane float" width="240" height="160" loading="lazy" decoding="async" aria-hidden="true" />
-  <img src="assets/illus-acacia.svg" alt="" class="spot-illus spot-contact-acacia float-slow" width="200" height="170" loading="lazy" decoding="async" aria-hidden="true" />
-  <div>
-    <p class="section-label">05 — Contact</p>
-    <h2 class="section-title reveal">Let's build<br /><em
-            style="font-family:'DM Serif Display',serif; font-style:italic; color:var(--accent)">something</em><br />together.
-    </h2>
-    <p class="reveal" style="color:var(--muted); font-size:1rem; max-width:38ch; margin-top:1rem;">
-      Open to senior backend, distributed systems, platform engineering, and technical lead opportunities — remote or
-      Nairobi-based.
-    </p>
-  </div>
-  <div class="contact-links reveal">
-    <p class="hand-note contact-note">usually replies within a day</p>
-    <a class="contact-link" href="mailto:sgatharikih@gmail.com">
-      <span class="cl-icon">EMAIL</span>
-      sgatharikih@gmail.com
-    </a>
-    <a class="contact-link" href="https://linkedin.com/in/gatharikih" target="_blank" rel="noopener">
-      <span class="cl-icon">LINKEDIN</span>
-      linkedin.com/in/gatharikih
-    </a>
-    <a class="contact-link" href="https://github.com/Gatharikih" target="_blank" rel="noopener">
-      <span class="cl-icon">GITHUB</span>
-      github.com/Gatharikih
-    </a>
-    <a class="contact-link" href="https://hashnode.com/@gatharikih" target="_blank" rel="noopener">
-      <span class="cl-icon">BLOG</span>
-      hashnode.com/@gatharikih
-    </a>
-    <a class="contact-link"
-       href="https://raw.githubusercontent.com/Gatharikih/Gatharikih.github.io/master/NGIGI%20SIMON%20GATHARIKI%20CV.pdf"
-       target="_blank" rel="noopener">
-      <span class="cl-icon">CV</span>
-      Download Résumé (PDF)
-    </a>
-  </div>
-</section>
-
-<!-- FOOTER -->
-<footer>
-    <span class="footer-sig">
-      <svg class="sig-mark" viewBox="0 0 62 24" aria-hidden="true">
-        <path class="sketch"
-              d="M2 17c1.5-3.5 3.8-6.4 6-6 2.3.4 1.7 5.6-.6 6.4-2.6.9-3.4-3.6-.6-5.8 3-2.4 7.7-3 10.6-1 2.4 1.7 1.6 5.8-1.2 6.4 4 1.4 8.6-.2 10.8-3.3 1.6-2.2 4-2.8 5.3-1 1.2 1.7-.2 4.3-2.3 4.3h9" />
-      </svg>
-      <span>© <span id="year"></span> Gatharĩki Ngigĩ · Nairobi, Kenya</span>
-    </span>
-  <span>Backend Engineer · Technical Lead · Platform Engineering</span>
-</footer>
-
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="main.js"></script>
-<script type="text/javascript" async src="//cdn.credly.com/assets/utilities/embed.js"></script>
+  <dialog id="palette" aria-label="Quick links">
+    <input type="search" id="quickSearch" aria-label="Find a section or action" placeholder="Find a section or action…" autocomplete="off" />
+    <div class="options"></div>
+    <button class="icon-button" aria-label="Close"><svg aria-hidden="true"><use href="#plus"/></svg></button>
+  </dialog>
+  <div id="toast" role="status"></div>
+  <script src="main.js"></script>
 </body>
-
 </html>

@@ -4,16 +4,21 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="light dark" />
-  <meta name="theme-color" content="#f5f2eb" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#111318" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#faf9f6" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#1b1b1a" media="(prefers-color-scheme: dark)" />
   <title>Page not found — Gatharĩki Ngigĩ</title>
   <meta name="robots" content="noindex" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=IBM+Plex+Mono:wght@400;500&family=Outfit:wght@300;400;500;600&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    try {
+      const theme = localStorage.getItem('theme');
+      if (theme === 'dark' || (!theme && matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.dataset.theme = 'dark';
+      }
+    } catch {}
+  </script>
   <link rel="stylesheet" href="/styles.css" />
   <style>
     .not-found {
@@ -28,14 +33,14 @@
       max-width: 560px;
     }
     .nf-code {
-      font-family: 'DM Serif Display', serif;
+      font-family: var(--serif);
       font-size: clamp(4rem, 12vw, 7rem);
       line-height: 1;
       color: var(--accent);
       margin-bottom: 0.5rem;
     }
     .nf-title {
-      font-family: 'DM Serif Display', serif;
+      font-family: var(--serif);
       font-size: clamp(1.6rem, 4vw, 2.4rem);
       margin-bottom: 0.75rem;
     }
@@ -59,12 +64,5 @@
       </div>
     </div>
   </main>
-  <script>
-    (function(){
-      const saved = localStorage.getItem('theme');
-      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-      if (saved === 'dark' || (!saved && prefersDark)) document.documentElement.setAttribute('data-theme','dark');
-    })();
-  </script>
 </body>
 </html>
