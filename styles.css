@@ -333,7 +333,8 @@ strong {
 .credentials { margin-top: 1.75rem; border-top: 1px solid var(--line); }
 
 /* Contact and footer */
-.email { gap: .25rem; margin-top: 1rem; min-height: 2.75rem; }
+.email { flex-wrap: wrap; gap: .5rem; margin-top: 1rem; min-height: 2.75rem; }
+.email input { flex-basis: 100%; min-width: 0; }
 .email [hidden] { display: none; }
 .email .btn { padding: .65rem 1rem; font-size: .94rem; }
 .email a { color: var(--accent); font-size: clamp(1rem, 1.4vw, 1.125rem); font-weight: 500; }

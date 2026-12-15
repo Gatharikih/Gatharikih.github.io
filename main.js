@@ -71,25 +71,18 @@ window.addEventListener('scroll', highlightSection, { passive: true });
 window.addEventListener('resize', highlightSection);
 
 const toast = document.getElementById('toast');
-const email = document.getElementById('emailAddress');
-const showEmailButton = document.getElementById('showEmail');
+const sendEmailButton = document.getElementById('sendEmail');
 const copyEmailButton = document.getElementById('copyEmail');
 
 // Keep the address out of the initial markup. This only deters basic scrapers.
 function contactAddress() {
   return atob('c2dhdGhhcmlraWhAZ21haWwuY29t');
 }
-function showEmail() {
-  const address = contactAddress();
-  email.textContent = address;
-  email.href = 'mailto:' + address;
-  showEmailButton.hidden = true;
-  email.hidden = false;
-  copyEmailButton.hidden = false;
-  email.focus();
-}
-showEmailButton.hidden = false;
-showEmailButton.addEventListener('click', showEmail);
+sendEmailButton.hidden = false;
+copyEmailButton.hidden = false;
+sendEmailButton.addEventListener('click', () => {
+  window.location.href = 'mailto:' + contactAddress();
+});
 
 let timer;
 async function copyEmail() {
@@ -97,8 +90,11 @@ async function copyEmail() {
     await navigator.clipboard.writeText(contactAddress());
     toast.textContent = 'Email copied';
   } catch {
-    showEmail();
-    window.getSelection()?.selectAllChildren(email);
+    const email = document.getElementById('emailAddress');
+    email.value = contactAddress();
+    email.hidden = false;
+    email.focus();
+    email.select();
     toast.textContent = 'Email selected. Use Copy to save it.';
   }
   clearTimeout(timer);
